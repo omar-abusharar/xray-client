@@ -5,7 +5,7 @@ using VLESS + REALITY.
 
 | Client | What it is | Status |
 |---|---|---|
-| [Android](android) | Kotlin app using `VpnService` and libv2ray | Source for version 1.1 |
+| [Android](android) | Kotlin app using `VpnService` and libv2ray | [Download 1.8](https://github.com/omar-abusharar/xray-client/releases/tag/android-1.8) |
 | [Windows](windows) | Full-tunnel launcher script around `xray.exe` | In use |
 | iOS | iPhone app | I am working on it |
 
@@ -13,11 +13,18 @@ You need your own Xray server. No server or credentials are included.
 
 ## Android
 
-I made the Android app myself and went through a lot of versions. The latest is 1.7.
+I made the Android app myself and went through a lot of versions. The latest is 1.8.
 The source here is version 1.1; the source for the later versions is not in this repo.
 
 It is a light app: under 1,000 lines of Kotlin on top of Xray-core. I also cut the APK
 from 62 MB in version 1.1 to 15 MB in version 1.6.
+
+### Install
+
+Download `XrayClient-1.8.apk` from the
+[1.8 release](https://github.com/omar-abusharar/xray-client/releases/tag/android-1.8) and
+open it on your phone. Android will ask you to allow installs from that source. It needs
+Android 8.0 or newer on a 64-bit ARM phone.
 
 ### Use your own server
 
@@ -25,12 +32,12 @@ from 62 MB in version 1.1 to 15 MB in version 1.6.
 2. Paste your own `vless://` link and tap **Add**.
 3. Tap **Connect**.
 
-The link must be VLESS + REALITY over TCP, without a `flow`. No server is built in.
+The link must be VLESS + REALITY over TCP. No login is built in.
 
 A normal tap on **Add server** asks for a one-time access code instead. That needs a
 code service, see step 2 below.
 
-### Build
+### Build version 1.1
 
 1. Download `libv2ray.aar` from
    [AndroidLibXrayLite v26.7.19](https://github.com/2dust/AndroidLibXrayLite/releases/tag/v26.7.19)
@@ -44,7 +51,7 @@ code service, see step 2 below.
 For a signed release, copy `keystore.properties.example` to `keystore.properties` and
 fill it in. Git ignores it and the keystore.
 
-### Limits
+### Limits of the 1.1 source
 
 - VLESS + REALITY over TCP only. The `flow` setting (XTLS Vision) is not supported.
 - IPv4 only.
