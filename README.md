@@ -41,6 +41,48 @@ A normal tap on **Add server** asks for a one-time access code instead. Codes do
 in this download, because they need a code service. To use them, build the app with your
 own service, see step 2 below.
 
+### How it works
+
+```mermaid
+flowchart TD
+    A[Paste a vless:// link] --> B[Server profile saved on the phone]
+    B --> C[VpnService opens the TUN interface]
+    C --> D[libv2ray starts Xray-core with the TUN file descriptor]
+    D --> E[Xray-core reads the phone's traffic]
+    E -->|private addresses| F[Local network, direct]
+    E -->|everything else| G[Your server, over VLESS + REALITY]
+```
+
+The app is written from scratch in Kotlin. It is not a fork of v2rayNG. The code is six
+files:
+
+| File | Job |
+|---|---|
+| `MainActivity.kt` | The one screen: pick, add or delete a server, connect, disconnect |
+| `VlessUri.kt` | Reads `vless://` links and rejects the ones the app cannot use |
+| `ProfileStore.kt` | Saves servers in the app's private storage |
+| `Provisioning.kt` | Swaps an access code for a link over HTTPS |
+| `XrayConfig.kt` | Builds the Xray JSON config |
+| `XrayVpnService.kt` | Runs the tunnel and its notification |
+
+### Design choices
+
+- **No tun2socks.** Xray-core reads the TUN device itself, so there is no second program
+  between Android and the core.
+- **A prebuilt core.** AndroidLibXrayLite publishes a ready `.aar`, so building the app does
+  not need Go, gomobile or the NDK. The official `libXray` wrapper would have to be built
+  locally.
+- **The app is excluded from its own tunnel.** Otherwise Xray's connection to the server
+  would loop back into the VPN.
+- **Foreground service.** Android can kill a background app and the tunnel with it. The
+  ongoing notification keeps the tunnel up and has a **Disconnect** button.
+- **MTU 1400, not 1500.** With a value too high for the network path, the handshake works
+  but large downloads stall.
+- **The screen shows the server in use.** While connected, it shows the server the tunnel
+  started with, not whichever one was picked last.
+- **Local network stays direct.** Private addresses skip the tunnel, so printers and
+  routers at home keep working.
+
 ### Build version 1.1
 
 1. Download `libv2ray.aar` from
@@ -59,6 +101,8 @@ fill it in. Git ignores it and the keystore.
 
 - VLESS + REALITY over TCP only. The `flow` setting (XTLS Vision) is not supported.
 - IPv4 only.
+- No automatic reconnect when the phone switches between Wi-Fi and mobile data.
+- No split tunnelling: you cannot choose which apps use the VPN.
 
 ## Windows setup
 
