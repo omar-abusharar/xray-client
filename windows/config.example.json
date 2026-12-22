@@ -1,0 +1,89 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "port": 0,
+      "protocol": "tun",
+      "tag": "tun-in",
+      "settings": {
+        "name": "xray0",
+        "desc": "Xray Tunnel",
+        "mtu": 1340,
+        "gateway": [
+          "10.10.14.1/30",
+          "fc00::a:b:c:d/64"
+        ],
+        "dns": [
+          "8.8.8.8",
+          "2001:4860:4860::8888"
+        ],
+        "autoSystemRoutingTable": [
+          "0.0.0.0/1",
+          "128.0.0.0/1",
+          "::/1",
+          "8000::/1"
+        ]
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ]
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "tag": "proxy",
+      "settings": {
+        "vnext": [
+          {
+            "address": "your-server.example",
+            "port": 443,
+            "users": [
+              {
+                "id": "YOUR-CLIENT-UUID",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "www.example.com",
+          "fingerprint": "chrome",
+          "publicKey": "YOUR-REALITY-PUBLIC-KEY",
+          "shortId": "YOUR-SHORT-ID",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}

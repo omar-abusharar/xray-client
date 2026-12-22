@@ -1,0 +1,10 @@
+# Credentials: only *.example.json configs belong in git
+windows/*.json
+!windows/config.example.json
+*link*.txt
+*.key
+*.apk
+
+# Downloaded or built, not source
+windows/xray/
+.DS_Store
