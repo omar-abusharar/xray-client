@@ -8,3 +8,6 @@ windows/*.json
 # Downloaded or built, not source
 windows/xray/
 .DS_Store
+
+# Downloaded library, see README
+android/app/libs/

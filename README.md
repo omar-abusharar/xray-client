@@ -1,16 +1,41 @@
 # Xray Client
 
-A VPN client for a self-hosted [Xray](https://github.com/XTLS/Xray-core) server
+VPN clients for a self-hosted [Xray](https://github.com/XTLS/Xray-core) server
 using VLESS + REALITY.
 
 | Client | What it is | Status |
 |---|---|---|
+| [Android](android) | Kotlin app using `VpnService` and libv2ray | Source for version 1.1 |
 | [Windows](windows) | Full-tunnel launcher script around `xray.exe` | In use |
 | iOS | iPhone app | I am working on it |
 
-There is also an Android app (Kotlin). Its source is not in this repo yet.
-
 You need your own Xray server. No server or credentials are included.
+
+## Android
+
+The app redeems a one-time access code with a provisioning service, or imports a
+`vless://` link (long-press **Add server**). No server or credentials are built in.
+
+This is the version 1.1 source. Later builds were made, but their source is not here.
+
+### Build
+
+1. Download `libv2ray.aar` from
+   [AndroidLibXrayLite v26.7.19](https://github.com/2dust/AndroidLibXrayLite/releases/tag/v26.7.19)
+   and put it in `android/app/libs/`. Its SHA-256 is
+   `0242df3843d59bb9aa68ddd52cb2ca443871a24b1f2bee4d5a346e74d5e4ee5d`.
+2. To use access codes, set `BASE_URL` in `Provisioning.kt` to your own service. The
+   service itself is not part of this repo. It must answer `POST /redeem` with
+   `{"code": "..."}` by returning `{"link": "vless://..."}`.
+3. Open `android/` in Android Studio and build.
+
+For a signed release, copy `keystore.properties.example` to `keystore.properties` and
+fill it in. Git ignores it and the keystore.
+
+### Limits
+
+- VLESS + REALITY over TCP only. The `flow` setting (XTLS Vision) is not supported.
+- IPv4 only.
 
 ## Windows setup
 
@@ -34,4 +59,6 @@ You need your own Xray server. No server or credentials are included.
 
 ## Credits
 
-The tunnel itself is Xray-core (MPL-2.0) with Wintun. Claude helped prepare this repo and edited the Windows launcher for it.
+The tunnel itself is [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0), used on
+Android through [AndroidLibXrayLite](https://github.com/2dust/AndroidLibXrayLite) (LGPL-3.0)
+and on Windows with Wintun. Claude helped prepare this repo and replaced private server details in the code.
