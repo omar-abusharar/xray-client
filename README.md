@@ -26,6 +26,9 @@ Download `XrayClient-1.8.apk` from the
 open it on your phone. Android will ask you to allow installs from that source. It needs
 Android 8.0 or newer on a 64-bit ARM phone.
 
+This download has my private server details removed and is signed with its own key. If you
+have a copy of the app from somewhere else, uninstall it first.
+
 ### Use your own server
 
 1. Press and hold **Add server**.
@@ -34,8 +37,9 @@ Android 8.0 or newer on a 64-bit ARM phone.
 
 The link must be VLESS + REALITY over TCP. No login is built in.
 
-A normal tap on **Add server** asks for a one-time access code instead. That needs a
-code service, see step 2 below.
+A normal tap on **Add server** asks for a one-time access code instead. Codes do not work
+in this download, because they need a code service. To use them, build the app with your
+own service, see step 2 below.
 
 ### Build version 1.1
 
