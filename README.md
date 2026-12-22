@@ -13,10 +13,22 @@ You need your own Xray server. No server or credentials are included.
 
 ## Android
 
-The app redeems a one-time access code with a provisioning service, or imports a
-`vless://` link (long-press **Add server**). No server or credentials are built in.
+I made the Android app myself and went through a lot of versions. The latest is 1.7.
+The source here is version 1.1; the source for the later versions is not in this repo.
 
-This is the version 1.1 source. Later builds were made, but their source is not here.
+It is a light app: under 1,000 lines of Kotlin on top of Xray-core. I also cut the APK
+from 62 MB in version 1.1 to 15 MB in version 1.6.
+
+### Use your own server
+
+1. Press and hold **Add server**.
+2. Paste your own `vless://` link and tap **Add**.
+3. Tap **Connect**.
+
+The link must be VLESS + REALITY over TCP, without a `flow`. No server is built in.
+
+A normal tap on **Add server** asks for a one-time access code instead. That needs a
+code service, see step 2 below.
 
 ### Build
 
